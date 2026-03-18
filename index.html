@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlexFit Gym — Lake City · Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;--black2:#0d0d0d;--black3:#131313;--black4:#1a1a1a;
+  --white:#ffffff;--off:#f0efed;
+  --red:#e8181b;--red2:#c41215;--red3:#ff2d30;
+  --red-glow:rgba(232,24,27,.18);--red-glow2:rgba(232,24,27,.08);
+  --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ===== CURSOR ===== */
+#cur{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--red);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:normal}
+#cur-r{position:fixed;width:36px;height:36px;border-radius:50%;border:1px solid rgba(232,24,27,.4);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease,width .3s,height .3s,border-color .3s}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:var(--black);z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-icon{width:64px;height:64px;opacity:0;animation:ldIn .7s ease .1s forwards}
+.ld-name{font-family:'Big Shoulders Display',sans-serif;font-size:3.6rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--white);opacity:0;animation:ldIn .7s ease .35s forwards;margin-top:10px;line-height:1}
+.ld-loc{font-size:.44rem;letter-spacing:.65em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:10px;opacity:0;animation:ldIn .5s ease .8s forwards}
+.ld-progress{width:160px;height:1px;background:rgba(255,255,255,.08);margin-top:36px;position:relative;overflow:hidden}
+.ld-progress::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--red);animation:ldProg 1.5s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes ldProg{to{left:0}}
+@keyframes ldIn{to{opacity:1}}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:26px 72px;transition:all .45s cubic-bezier(.4,0,.2,1);background:transparent}
+nav.sc{background:rgba(8,8,8,.95);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);padding:16px 72px;border-bottom:1px solid var(--border)}
+.nb{text-decoration:none;display:flex;align-items:center;gap:11px}
+.nb-icon{width:32px;height:32px;flex-shrink:0}
+.nb-text{display:flex;flex-direction:column;line-height:1.2}
+.nb-main{font-family:'Big Shoulders Display',sans-serif;font-size:1.3rem;font-weight:900;color:var(--white);letter-spacing:.1em;text-transform:uppercase}
+.nb-sub{font-size:.4rem;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+.nl{display:flex;align-items:center;gap:32px;list-style:none}
+.nl a{font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s;position:relative;padding-bottom:4px}
+.nl a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);transition:width .28s ease}
+.nl a:hover{color:var(--white)}
+.nl a:hover::after{width:100%}
+.n-cta{padding:9px 24px;background:var(--red);color:var(--white)!important;font-size:.54rem!important;letter-spacing:.24em!important;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all .25s;border:1px solid var(--red);white-space:nowrap}
+.n-cta:hover{background:var(--red2)!important;transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:801;padding:4px}
+.hbg span{display:block;width:22px;height:1px;background:var(--white);transition:all .28s}
+.hbg.op span:first-child{transform:rotate(45deg) translate(4px,4px)}
+.hbg.op span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hbg.op span:last-child{transform:rotate(-45deg) translate(4px,-4px)}
+.mob{display:none;position:fixed;inset:0;background:var(--black);z-index:799;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mob.op{display:flex}
+.mob a{font-family:'Big Shoulders Display',sans-serif;font-size:2.8rem;color:var(--white);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.mob a:hover{color:var(--red)}
+.mob .mob-cta{color:var(--red)!important}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:100px 40px 200px}
+/* Subtle grid */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+/* Radial glows */
+.hero-glow-tr{position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(232,24,27,.18) 0%,transparent 65%);pointer-events:none}
+.hero-glow-bl{position:absolute;bottom:80px;left:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,24,27,.09) 0%,transparent 65%);pointer-events:none}
+/* Noise texture overlay */
+.hero-noise{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px;pointer-events:none}
+/* Diagonal red accent line */
+.hero-line{position:absolute;top:0;right:200px;width:1px;height:100%;background:linear-gradient(180deg,transparent 0%,rgba(232,24,27,.15) 40%,rgba(232,24,27,.3) 55%,transparent 100%);pointer-events:none}
+
+.h-eyebrow{font-size:.46rem;letter-spacing:.7em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:28px;display:flex;align-items:center;gap:16px;opacity:0;animation:hUp .7s ease 1.4s forwards;position:relative;z-index:2}
+.h-eyebrow::before{content:'';width:32px;height:1px;background:var(--red);opacity:.8}
+.h-eyebrow::after{content:'';width:32px;height:1px;background:var(--red);opacity:.8}
+
+.hh1{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(5.5rem,13vw,14rem);font-weight:900;line-height:.86;letter-spacing:.03em;text-transform:uppercase;opacity:0;animation:hUp .9s ease 1.5s forwards;position:relative;z-index:2;margin-bottom:0}
+.hh1 .line-outline{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2)}
+.hh1 .line-solid{display:block;color:var(--white)}
+.hh1 .line-red{display:block;color:var(--red);font-style:italic}
+
+.h-divider{display:flex;align-items:center;gap:14px;margin:30px auto;opacity:0;animation:hFi .6s ease 1.85s forwards;position:relative;z-index:2}
+.h-divider::before,.h-divider::after{content:'';flex:1;max-width:48px;height:1px;background:rgba(255,255,255,.1)}
+.h-diamond{width:6px;height:6px;background:var(--red);transform:rotate(45deg)}
+
+.h-sub{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.9;max-width:380px;margin-bottom:40px;letter-spacing:.03em;opacity:0;animation:hUp .7s ease 1.95s forwards;position:relative;z-index:2}
+
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:hUp .7s ease 2.1s forwards;position:relative;z-index:2}
+.btn-red{padding:13px 34px;background:var(--red);color:var(--white);font-size:.58rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border:1px solid var(--red);cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,24,27,.25)}
+.btn-out{padding:13px 34px;background:transparent;color:rgba(255,255,255,.6);font-size:.58rem;font-weight:400;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.18);cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-out:hover{border-color:rgba(255,255,255,.45);color:var(--white);transform:translateY(-2px)}
+
+/* HERO STRIP — fixed height so content clears it */
+.h-strip{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.07);z-index:3;background:rgba(6,6,6,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.h-strip-item{padding:22px 28px;border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;gap:4px;transition:background .25s}
+.h-strip-item:last-child{border-right:none}
+.h-strip-item:hover{background:rgba(232,24,27,.06)}
+.h-snum{font-family:'Big Shoulders Display',sans-serif;font-size:2.2rem;font-weight:900;color:var(--white);line-height:1;letter-spacing:.04em}
+.h-snum .red{color:var(--red)}
+.h-slabel{font-size:.44rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:2px}
+
+@keyframes hUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes hFi{to{opacity:1}}
+
+/* ===== MARQUEE ===== */
+.mq-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--black2);position:relative}
+.mq-wrap::before,.mq-wrap::after{content:'';position:absolute;top:0;width:120px;height:100%;z-index:2;pointer-events:none}
+.mq-wrap::before{left:0;background:linear-gradient(90deg,var(--black2),transparent)}
+.mq-wrap::after{right:0;background:linear-gradient(270deg,var(--black2),transparent)}
+.mq-track{display:flex;white-space:nowrap;animation:mqRun 28s linear infinite}
+.mq-wrap:hover .mq-track{animation-play-state:paused}
+.mq-item{font-family:'Big Shoulders Display',sans-serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.07);letter-spacing:.2em;padding:14px 32px;text-transform:uppercase;flex-shrink:0}
+.mq-sep{color:var(--red);opacity:.4;font-size:1.2rem;padding:0 4px;vertical-align:middle;line-height:1}
+@keyframes mqRun{to{transform:translateX(-50%)}}
+
+/* ===== SHARED SECTION ===== */
+.sec-eyebrow{font-size:.48rem;letter-spacing:.58em;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.sec-eyebrow::before{content:'';width:16px;height:1px;background:var(--red);flex-shrink:0}
+.sec-h{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(2.6rem,5.5vw,5.2rem);font-weight:900;line-height:.9;letter-spacing:.04em;color:var(--white);text-transform:uppercase;margin-bottom:64px}
+.sec-h .ghost{-webkit-text-stroke:1px rgba(255,255,255,.18);color:transparent}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.vs{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.25s}
+.d4{transition-delay:.35s}.d5{transition-delay:.45s}.d6{transition-delay:.55s}
+
+/* ===== ABOUT ===== */
+#about{padding:130px 72px;background:var(--black2);display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.ab-visual{position:relative}
+.ab-ghost-text{font-family:'Big Shoulders Display',sans-serif;font-size:9rem;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.05);line-height:1;letter-spacing:.06em;text-transform:uppercase;user-select:none;position:absolute;top:-30px;left:-20px;pointer-events:none;white-space:nowrap;overflow:hidden;max-width:120%}
+.ab-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.05);position:relative;z-index:1}
+.ab-card{background:var(--black3);padding:36px 28px;position:relative;overflow:hidden}
+.ab-card.tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;background:var(--black4);min-height:260px}
+.ab-card.tall::before{content:'FFG';position:absolute;top:20px;left:20px;font-family:'Big Shoulders Display',sans-serif;font-size:5.5rem;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);line-height:1;letter-spacing:.08em}
+.ab-card.tall::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,24,27,.12) 0%,transparent 60%)}
+.ab-card-stat{font-family:'Big Shoulders Display',sans-serif;font-size:3rem;font-weight:900;color:var(--red);line-height:1;letter-spacing:.04em}
+.ab-card-stat-lbl{font-size:.5rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:4px}
+.ab-card-icon{font-size:2rem;margin-bottom:12px;display:block}
+.ab-card-title{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.7);letter-spacing:.04em}
+.ab-card-sub{font-size:.7rem;color:rgba(255,255,255,.28);margin-top:4px;line-height:1.6}
+.ab-card.accent-border::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red)}
+.ab-right{}
+.ab-headline{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:900;color:var(--white);line-height:1.0;letter-spacing:.04em;text-transform:uppercase;margin-bottom:24px}
+.ab-headline .red{color:var(--red)}
+.ab-headline .ghost{-webkit-text-stroke:1px rgba(255,255,255,.2);color:transparent}
+.ab-body{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.92;margin-bottom:28px;letter-spacing:.02em}
+.ab-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.ab-tag{padding:6px 16px;border:1px solid rgba(255,255,255,.07);font-size:.46rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.32);transition:all .25s;cursor:default}
+.ab-tag:hover{border-color:var(--red);color:var(--red);background:rgba(232,24,27,.05)}
+
+/* ===== STATS BAND ===== */
+#stats{background:var(--red);padding:0;position:relative;overflow:hidden}
+#stats::before{content:'FLEXFIT';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Big Shoulders Display',sans-serif;font-size:14rem;font-weight:900;color:rgba(0,0,0,.07);white-space:nowrap;letter-spacing:.1em;user-select:none;pointer-events:none}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:1}
+.st-item{padding:48px 40px;border-right:1px solid rgba(0,0,0,.1);transition:background .25s;cursor:default}
+.st-item:last-child{border-right:none}
+.st-item:hover{background:rgba(0,0,0,.06)}
+.st-num{font-family:'Big Shoulders Display',sans-serif;font-size:4rem;font-weight:900;color:var(--white);line-height:1;letter-spacing:.04em}
+.st-lbl{font-size:.5rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:7px}
+
+/* ===== SERVICES ===== */
+#services{padding:120px 72px;background:var(--black)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.04);max-width:1100px;margin:0 auto}
+.srv-card{background:var(--black2);padding:50px 38px;position:relative;overflow:hidden;transition:background .3s}
+.srv-card:hover{background:var(--black3)}
+.srv-card-inner{position:relative;z-index:1}
+.srv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,24,27,.06),transparent 60%);opacity:0;transition:opacity .35s}
+.srv-card:hover::before{opacity:1}
+.srv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.4,0,.2,1)}
+.srv-card:hover::after{transform:scaleX(1)}
+.srv-num{font-family:'Big Shoulders Display',sans-serif;font-size:4.5rem;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);line-height:1;margin-bottom:18px;letter-spacing:.04em;display:block}
+.srv-name{font-family:'Big Shoulders Display',sans-serif;font-size:1.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--white);margin-bottom:14px;line-height:1;transition:color .25s}
+.srv-card:hover .srv-name{color:var(--red)}
+.srv-desc{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.32);line-height:1.82;letter-spacing:.02em}
+
+/* ===== TIMINGS ===== */
+#timings{padding:120px 72px;background:var(--black2)}
+.timings-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.timing-box{padding:48px;background:var(--black3);border:1px solid var(--border);position:relative;overflow:hidden}
+.timing-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red)}
+.timing-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.045)}
+.timing-row:last-child{border-bottom:none}
+.timing-day{font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.26);font-weight:400}
+.timing-time{font-size:.86rem;font-weight:400;color:rgba(255,255,255,.7);letter-spacing:.02em}
+.timing-row.closed .timing-time{color:var(--red);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.peak-note{margin-top:28px;padding:18px 22px;background:rgba(232,24,27,.06);border-left:2px solid var(--red);display:flex;gap:14px;align-items:flex-start}
+.peak-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.peak-text{font-size:.78rem;color:rgba(255,255,255,.38);line-height:1.75}
+.peak-text strong{color:rgba(255,255,255,.7);font-weight:500}
+.locs-stack{display:flex;flex-direction:column;gap:1px}
+.loc-box{background:var(--black3);border:1px solid var(--border);padding:36px;position:relative;transition:border-color .25s}
+.loc-box:hover{border-color:rgba(232,24,27,.3)}
+.loc-box:first-child{margin-bottom:0}
+.loc-name{font-family:'Big Shoulders Display',sans-serif;font-size:1.5rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--white);margin-bottom:10px}
+.loc-addr{font-size:.82rem;color:rgba(255,255,255,.36);line-height:1.75}
+.loc-addr a{color:var(--red);text-decoration:none;transition:opacity .2s}
+.loc-addr a:hover{opacity:.7}
+.loc-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;border:1px solid rgba(232,24,27,.25);color:var(--red);font-size:.44rem;letter-spacing:.32em;text-transform:uppercase}
+.loc-badge::before{content:'';width:5px;height:5px;background:var(--red);border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ===== TRAINERS ===== */
+#trainers{padding:120px 72px;background:var(--black)}
+.trainer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:1px;background:rgba(255,255,255,.04)}
+.tr-main{background:var(--black2);padding:56px 48px;position:relative;overflow:hidden}
+.tr-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),rgba(232,24,27,.3))}
+.tr-label{font-size:.44rem;letter-spacing:.5em;text-transform:uppercase;color:var(--red);margin-bottom:22px;font-weight:500}
+.tr-name{font-family:'Big Shoulders Display',sans-serif;font-size:3.5rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--white);line-height:.92;margin-bottom:10px}
+.tr-role{font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:32px}
+.tr-services{list-style:none;margin-bottom:32px}
+.tr-services li{font-size:.84rem;color:rgba(255,255,255,.42);padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:12px}
+.tr-services li::before{content:'';width:16px;height:1px;background:var(--red);flex-shrink:0}
+.tr-cta{display:inline-flex;align-items:center;gap:10px;padding:11px 28px;border:1px solid rgba(232,24,27,.35);color:var(--red);font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.tr-cta:hover{background:var(--red);color:var(--white);border-color:var(--red)}
+.tr-bg-num{position:absolute;bottom:-20px;right:-10px;font-family:'Big Shoulders Display',sans-serif;font-size:12rem;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.03);line-height:1;letter-spacing:.04em;user-select:none;pointer-events:none}
+.tr-hiring{background:var(--black3);padding:56px 44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.tr-hiring-big{font-family:'Big Shoulders Display',sans-serif;font-size:5.5rem;font-weight:900;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);line-height:.9;letter-spacing:.04em;margin-bottom:20px;user-select:none}
+.tr-hiring-sub{font-size:.84rem;color:rgba(255,255,255,.28);line-height:1.82;max-width:230px;margin-bottom:28px}
+.tr-roles{list-style:none;margin-bottom:32px}
+.tr-roles li{font-size:.8rem;color:rgba(255,255,255,.45);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:10px}
+.tr-roles li::before{content:'→';color:var(--red);font-size:.9rem}
+
+/* ===== REVIEWS ===== */
+#reviews{padding:120px 72px;background:var(--black2)}
+.rev-wrap{max-width:1100px;margin:0 auto;overflow:hidden}
+.rev-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.rev-slide{min-width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.04)}
+.rc{background:var(--black3);padding:44px 36px;transition:background .25s;position:relative;overflow:hidden}
+.rc:hover{background:var(--black4)}
+.rc::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--red);transition:height .4s ease}
+.rc:hover::before{height:100%}
+.rc-stars{display:flex;gap:4px;margin-bottom:20px}
+.rc-star{width:9px;height:9px;background:var(--red);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.rc-text{font-size:.84rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.9;margin-bottom:26px;letter-spacing:.02em}
+.rc-name{font-family:'Big Shoulders Display',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+.rc-meta{font-size:.56rem;color:rgba(255,255,255,.2);margin-top:4px;letter-spacing:.1em}
+.rc-q{position:absolute;top:28px;right:28px;font-family:'Big Shoulders Display',sans-serif;font-size:4rem;font-weight:900;color:rgba(232,24,27,.07);line-height:1;letter-spacing:0;user-select:none}
+.rev-footer{display:flex;align-items:center;justify-content:space-between;margin-top:40px;max-width:1100px;margin-left:auto;margin-right:auto;padding-top:32px;border-top:1px solid var(--border)}
+.rev-dots{display:flex;gap:8px}
+.rdot{width:20px;height:1px;background:rgba(255,255,255,.16);cursor:pointer;transition:all .3s}
+.rdot.on{width:40px;background:var(--red)}
+.rev-arrows{display:flex;gap:10px}
+.rev-btn{width:42px;height:42px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.4);cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.rev-btn:hover{border-color:var(--red);color:var(--red)}
+.rev-rating{display:flex;align-items:center;gap:10px}
+.rev-rating-num{font-family:'Big Shoulders Display',sans-serif;font-size:2.2rem;font-weight:900;color:var(--white)}
+.rev-rating-stars{display:flex;flex-direction:column;gap:4px}
+.rev-rating-row{display:flex;gap:3px}
+.rev-rating-sub{font-size:.48rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+
+/* ===== MEMBERSHIP ===== */
+#membership{padding:120px 72px;background:var(--black)}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.04);max-width:1100px;margin:0 auto}
+.plan{background:var(--black2);padding:52px 38px;position:relative;overflow:hidden;transition:background .3s}
+.plan:hover{background:var(--black3)}
+.plan.featured{background:var(--black3)}
+.plan.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),rgba(232,24,27,.5))}
+.plan-badge{font-size:.42rem;letter-spacing:.42em;text-transform:uppercase;color:var(--red);margin-bottom:18px;font-weight:500}
+.plan-name{font-family:'Big Shoulders Display',sans-serif;font-size:2.2rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--white);line-height:1;margin-bottom:30px}
+.plan-price-wrap{margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.06)}
+.plan-price{font-family:'Big Shoulders Display',sans-serif;font-size:3.8rem;font-weight:900;color:var(--white);line-height:1;letter-spacing:.02em}
+.plan-price.accent{color:var(--red)}
+.plan-note{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-top:8px}
+.plan-feats{list-style:none;margin-bottom:36px}
+.plan-feats li{font-size:.82rem;color:rgba(255,255,255,.36);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:11px}
+.plan-feats li::before{content:'';width:14px;height:1px;background:rgba(255,255,255,.15);flex-shrink:0}
+.plan-feats li.yes{color:rgba(255,255,255,.58)}
+.plan-feats li.yes::before{background:var(--red)}
+.plan-btn{display:block;width:100%;padding:12px;text-align:center;font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:all .25s;font-weight:500}
+.plan-btn.ghost{border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.42)}
+.plan-btn.ghost:hover{border-color:var(--red);color:var(--red)}
+.plan-btn.solid{background:var(--red);color:var(--white);border:1px solid var(--red)}
+.plan-btn.solid:hover{background:var(--red2);transform:translateY(-1px)}
+
+/* ===== CTA BAND ===== */
+#cta-band{padding:110px 72px;background:var(--red);text-align:center;position:relative;overflow:hidden}
+#cta-band::before{content:'FLEXFIT';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Big Shoulders Display',sans-serif;font-size:20rem;font-weight:900;color:rgba(0,0,0,.06);white-space:nowrap;letter-spacing:.1em;user-select:none;pointer-events:none;line-height:1}
+.cta-eyebrow{font-size:.48rem;letter-spacing:.65em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:18px;position:relative;z-index:2}
+.cta-h{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(3.5rem,8vw,8rem);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.9;letter-spacing:.04em;margin-bottom:38px;position:relative;z-index:2}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.btn-dark{padding:14px 38px;background:var(--black);color:var(--white);font-size:.58rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border:1px solid var(--black);cursor:pointer;transition:all .28s;display:inline-block}
+.btn-dark:hover{background:#111;transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.btn-clear{padding:14px 38px;background:transparent;color:rgba(255,255,255,.8);font-size:.58rem;font-weight:400;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.38);cursor:pointer;transition:all .28s;display:inline-block}
+.btn-clear:hover{background:rgba(255,255,255,.1);color:var(--white);transform:translateY(-2px)}
+
+/* ===== LOCATION ===== */
+#location{padding:120px 72px;background:var(--black2);display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.loc-meta{display:flex;flex-direction:column;gap:0}
+.loc-block{padding:32px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.loc-block:last-child{border-bottom:none;padding-bottom:0}
+.loc-block-label{font-size:.46rem;letter-spacing:.48em;text-transform:uppercase;color:rgba(255,255,255,.24);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.loc-block-label::before{content:'';width:12px;height:1px;background:var(--red);flex-shrink:0}
+.loc-block-val{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.48);line-height:1.82;letter-spacing:.02em}
+.loc-block-val a{color:var(--white);text-decoration:none;transition:color .2s}
+.loc-block-val a:hover{color:var(--red)}
+.loc-form{}
+.loc-form .sec-eyebrow{margin-bottom:28px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.48rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.24);margin-bottom:8px}
+.fg input,.fg select,.fg textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;padding:10px 0;outline:none;transition:border-color .25s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-bottom-color:var(--red)}
+.fg textarea{resize:none;min-height:80px;border:1px solid rgba(255,255,255,.07);padding:12px;background:rgba(255,255,255,.02)}
+.fg textarea:focus{border-color:var(--red)}
+.fg select option{background:var(--black2)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ===== FOOTER ===== */
+footer{background:var(--black);padding:80px 72px 36px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:72px;right:72px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07) 30%,rgba(232,24,27,.2) 50%,rgba(255,255,255,.07) 70%,transparent)}
+.f-main{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.05)}
+.f-brand-logo{display:flex;align-items:center;gap:11px;margin-bottom:14px;text-decoration:none}
+.f-brand-icon{width:34px;height:34px;flex-shrink:0}
+.f-brand-name{font-family:'Big Shoulders Display',sans-serif;font-size:1.4rem;font-weight:900;color:var(--white);letter-spacing:.1em;text-transform:uppercase}
+.f-tagline{font-size:.46rem;letter-spacing:.44em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:14px}
+.f-desc{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.26);line-height:1.9;max-width:240px;letter-spacing:.02em}
+.f-social{display:flex;gap:7px;margin-top:22px}
+.fsoc{width:34px;height:34px;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.26);text-decoration:none;transition:all .22s}
+.fsoc:hover{border-color:var(--red);color:var(--red)}
+.f-col h5{font-size:.46rem;letter-spacing:.46em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:22px;font-weight:500}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:10px}
+.f-col a{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;letter-spacing:.02em}
+.f-col a:hover{color:var(--white)}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.f-bottom p,.f-bottom span{font-size:.56rem;color:rgba(255,255,255,.16);font-weight:300;letter-spacing:.07em}
+.f-dot{display:inline-block;width:3px;height:3px;background:var(--red);border-radius:50%;vertical-align:middle;margin:0 7px}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--black3);border:1px solid var(--border2);color:var(--white);padding:12px 24px;font-size:.66rem;letter-spacing:.14em;z-index:8000;opacity:0;transition:all .32s;pointer-events:none;border-left:2px solid var(--red);white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== AI CHATBOT ===== */
+#chat-fab{position:fixed;bottom:32px;right:32px;z-index:700;width:58px;height:58px;background:var(--red);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .28s;box-shadow:0 8px 28px rgba(232,24,27,.35)}
+#chat-fab:hover{background:var(--red2);transform:scale(1.08);box-shadow:0 12px 40px rgba(232,24,27,.5)}
+#chat-fab svg{transition:all .28s}
+#chat-fab.open .fab-icon-open{display:none}
+#chat-fab.open .fab-icon-close{display:block!important}
+.fab-icon-close{display:none}
+
+#chat-panel{position:fixed;bottom:104px;right:32px;width:360px;background:var(--black2);border:1px solid rgba(255,255,255,.08);z-index:700;display:flex;flex-direction:column;max-height:520px;transform:scale(.92) translateY(16px);transform-origin:bottom right;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:0 24px 64px rgba(0,0,0,.6)}
+#chat-panel.open{opacity:1;transform:scale(1) translateY(0);pointer-events:all}
+.chat-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--black3);position:relative}
+.chat-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red)}
+.chat-av{width:34px;height:34px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-av svg{width:16px;height:16px}
+.chat-info{}
+.chat-title{font-family:'Big Shoulders Display',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--white);line-height:1}
+.chat-status{font-size:.44rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:2px;display:flex;align-items:center;gap:5px}
+.chat-status::before{content:'';width:5px;height:5px;background:#22c55e;border-radius:50%;flex-shrink:0}
+.chat-messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.chat-messages::-webkit-scrollbar{width:3px}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+.chat-msg{max-width:82%;display:flex;flex-direction:column;gap:3px}
+.chat-msg.user{align-self:flex-end;align-items:flex-end}
+.chat-msg.bot{align-self:flex-start}
+.chat-bubble{padding:10px 14px;font-size:.78rem;line-height:1.65;letter-spacing:.01em;font-weight:300}
+.chat-msg.bot .chat-bubble{background:var(--black4);color:rgba(255,255,255,.7);border:1px solid var(--border)}
+.chat-msg.user .chat-bubble{background:var(--red);color:var(--white)}
+.chat-msg-time{font-size:.42rem;letter-spacing:.2em;color:rgba(255,255,255,.2);text-transform:uppercase}
+.chat-typing{display:flex;align-items:center;gap:4px;padding:10px 14px;background:var(--black4);border:1px solid var(--border);align-self:flex-start;max-width:70px}
+.chat-typing span{width:5px;height:5px;background:rgba(255,255,255,.25);border-radius:50%;animation:typingBounce 1.2s ease infinite}
+.chat-typing span:nth-child(2){animation-delay:.18s}
+.chat-typing span:nth-child(3){animation-delay:.36s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.chat-footer{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end;background:var(--black3)}
+#chat-input{flex:1;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:300;padding:8px 0;outline:none;resize:none;min-height:36px;max-height:100px;letter-spacing:.02em;transition:border-color .2s}
+#chat-input:focus{border-bottom-color:var(--red)}
+#chat-input::placeholder{color:rgba(255,255,255,.22)}
+#chat-send{width:36px;height:36px;background:var(--red);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+#chat-send:hover{background:var(--red2)}
+#chat-send:disabled{background:var(--black4);cursor:default}
+.chat-quick{padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:6px}
+.chat-q{padding:5px 12px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);font-size:.46rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;background:transparent;transition:all .2s;font-family:'DM Sans',sans-serif}
+.chat-q:hover{border-color:var(--red);color:var(--red)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  nav{padding:18px 28px}nav.sc{padding:14px 28px}
+  .nl{display:none}.n-cta{display:none}.hbg{display:flex}
+  #hero{padding:100px 28px 200px}
+  #about{grid-template-columns:1fr;gap:48px;padding:80px 28px}
+  .ab-ghost-text{display:none}
+  #stats .stats-row{grid-template-columns:1fr 1fr}
+  .st-item:nth-child(2){border-right:none}
+  .st-item:nth-child(3){border-top:1px solid rgba(0,0,0,.1)}
+  #services{padding:80px 28px}.srv-grid{grid-template-columns:1fr 1fr}
+  #timings{padding:80px 28px}.timings-grid{grid-template-columns:1fr;gap:40px}
+  #trainers{padding:80px 28px}.trainer-grid{grid-template-columns:1fr}
+  #reviews{padding:80px 28px}.rev-slide{grid-template-columns:1fr}
+  #membership{padding:80px 28px}.plans-grid{grid-template-columns:1fr}
+  #cta-band{padding:80px 28px}
+  #location{grid-template-columns:1fr;gap:48px;padding:80px 28px}
+  footer{padding:52px 28px 28px}.f-main{grid-template-columns:1fr 1fr;gap:36px}
+  .fg-row{grid-template-columns:1fr}
+  #chat-panel{width:calc(100vw - 64px);right:32px}
+}
+@media(max-width:600px){
+  .h-strip{grid-template-columns:1fr 1fr}
+  .h-strip-item:nth-child(2){border-right:none}
+  .srv-grid{grid-template-columns:1fr}
+  .ab-card-grid{grid-template-columns:1fr}
+  .ab-card.tall{grid-row:span 1;min-height:180px}
+  .f-main{grid-template-columns:1fr}
+  #chat-fab{bottom:24px;right:20px}
+  #chat-panel{right:20px;width:calc(100vw - 40px);bottom:96px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 4L58 24V44L32 60L6 44V24L32 4Z" stroke="white" stroke-width="1.4" fill="none"/>
+      <path d="M22 32L27 27L32 32L37 27L42 32" stroke="#e8181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M27 32L32 37L37 32" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="ld-name">FlexFit</div>
+  <div class="ld-loc">Lake City · Valencia Town · Lahore</div>
+  <div class="ld-progress"></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nb">
+    <div class="nb-icon">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L58 24V44L32 60L6 44V24L32 4Z" stroke="white" stroke-width="1.4" fill="none"/>
+        <path d="M22 32L27 27L32 32L37 27L42 32" stroke="#e8181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 32L32 37L37 32" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="nb-text">
+      <span class="nb-main">FlexFit</span>
+      <span class="nb-sub">Gym &amp; Fitness</span>
+    </div>
+  </a>
+  <ul class="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#timings">Timings</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Contact</a></li>
+  </ul>
+  <a href="tel:03364404573" class="n-cta">Join Now →</a>
+  <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOB MENU -->
+<div class="mob" id="mob">
+  <a href="#about" class="ml">About</a>
+  <a href="#services" class="ml">Services</a>
+  <a href="#timings" class="ml">Timings</a>
+  <a href="#membership" class="ml">Plans</a>
+  <a href="#reviews" class="ml">Reviews</a>
+  <a href="#location" class="ml">Contact</a>
+  <a href="tel:03364404573" class="mob-cta ml">0336 4404573</a>
+</div>
+
+<!-- ======================== HERO ======================== -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-tr"></div>
+  <div class="hero-glow-bl"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-line"></div>
+
+  <p class="h-eyebrow">Lahore's Premier Fitness Destination</p>
+  <h1 class="hh1">
+    <span class="line-outline">Elevate</span>
+    <span class="line-solid">Your</span>
+    <span class="line-red">Game.</span>
+  </h1>
+  <div class="h-divider"><div class="h-diamond"></div></div>
+  <p class="h-sub">One of the biggest, most well-equipped gyms in Lake City built to push your limits every single day.</p>
+  <div class="h-btns">
+    <a href="#membership" class="btn-red">View Membership Plans →</a>
+    <a href="#location" class="btn-out">Find Us</a>
+  </div>
+
+  <div class="h-strip">
+    <div class="h-strip-item">
+      <div class="h-snum">3<span class="red">K</span><sup style="font-size:1.1rem;opacity:.4">+</sup></div>
+      <div class="h-slabel">Active Members</div>
+    </div>
+    <div class="h-strip-item">
+      <div class="h-snum">4.<span style="color:var(--white)">7</span><span class="red" style="font-size:1.4rem">★</span></div>
+      <div class="h-slabel">Google Rating</div>
+    </div>
+    <div class="h-strip-item">
+      <div class="h-snum">2</div>
+      <div class="h-slabel">Locations</div>
+    </div>
+    <div class="h-strip-item">
+      <div class="h-snum">12<span style="font-size:1.2rem;opacity:.38">am</span></div>
+      <div class="h-slabel">Open Till</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="mq-item">Strength<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Endurance<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Discipline<span class="mq-sep">✦</span></span>
+    <span class="mq-item">FlexFit Gym<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Power<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Community<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Lake City<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Valencia Town<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Strength<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Endurance<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Discipline<span class="mq-sep">✦</span></span>
+    <span class="mq-item">FlexFit Gym<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Power<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Community<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Lake City<span class="mq-sep">✦</span></span>
+    <span class="mq-item">Valencia Town<span class="mq-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ab-visual rv">
+    <div class="ab-ghost-text">FFG</div>
+    <div class="ab-card-grid">
+      <div class="ab-card tall">
+        <div style="position:relative;z-index:1">
+          <div class="ab-card-stat" id="counter-years" data-target="3">3</div>
+          <div class="ab-card-stat-lbl">Years Established</div>
+        </div>
+      </div>
+      <div class="ab-card accent-border" style="padding-top:30px;padding-bottom:30px">
+        
+        <div class="ab-card-title">State-of-the-Art Equipment</div>
+        <div class="ab-card-sub">Latest machines, free weights &amp; cardio</div>
+      </div>
+      <div class="ab-card" style="padding-top:30px;padding-bottom:30px">
+        <span class="ab-card-icon" style="color:var(--red)">♀</span>
+        <div class="ab-card-title">Ladies Section</div>
+        <div class="ab-card-sub">Dedicated private zone with female trainers</div>
+      </div>
+      <div class="ab-card" style="background:var(--red);padding-top:30px;padding-bottom:30px">
+        <div class="ab-card-stat" style="color:var(--white);font-size:2.2rem" id="counter-reviews" data-target="92">92</div>
+        <div class="ab-card-stat-lbl" style="color:rgba(255,255,255,.7)">5★ Google Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="ab-right">
+    <p class="sec-eyebrow rv">Our Story</p>
+    <h2 class="ab-headline rv d1">Where <span class="red">Limits</span><br>Become<br><span class="ghost">Milestones</span></h2>
+    <p class="ab-body rv d2">FlexFit Gym was built with one mission to create a space where everyone, from beginners to professional athletes, can reach their peak condition. Our facility in Lake City stands as one of the biggest and most well-equipped gyms in the entire region.</p>
+    <p class="ab-body rv d3">With a relaxed, chilled-out vibe that members love, a dedicated ladies section, professional trainers, and state-of-the-art equipment every session at FlexFit is an investment in yourself.</p>
+    <div class="ab-tags rv d4">
+      <div class="ab-tag">Modern Equipment</div>
+      <div class="ab-tag">Ladies Section</div>
+      <div class="ab-tag">Personal Training</div>
+      <div class="ab-tag">Spacious Facility</div>
+      <div class="ab-tag">Group Classes</div>
+      <div class="ab-tag">Nutrition Guidance</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section id="stats">
+  <div class="stats-row">
+    <div class="st-item rv">
+      <div class="st-num" data-target="3125" id="counter-followers">3,125</div>
+      <div class="st-lbl">Instagram Followers</div>
+    </div>
+    <div class="st-item rv d1">
+      <div class="st-num" data-target="92" id="counter-google">92</div>
+      <div class="st-lbl">Google Reviews</div>
+    </div>
+    <div class="st-item rv d2">
+      <div class="st-num">4.7★</div>
+      <div class="st-lbl">Average Rating</div>
+    </div>
+    <div class="st-item rv d3">
+      <div class="st-num">2</div>
+      <div class="st-lbl">Premium Locations</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="sec-eyebrow rv">What We Offer</p>
+  <h2 class="sec-h rv d1">Training<br><span class="ghost">Programs</span></h2>
+  <div class="srv-grid rv d2">
+    <div class="srv-card">
+      <div class="srv-card-inner">
+        <span class="srv-num">01</span>
+        <div class="srv-name">Personal Training</div>
+        <div class="srv-desc">One-on-one sessions with certified trainers. Customized workout plans, nutrition guidance, and real-time coaching to maximize your results.</div>
+      </div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-card-inner">
+        <span class="srv-num">02</span>
+        <div class="srv-name">Ladies Section</div>
+        <div class="srv-desc">A dedicated, private, and comfortable space for women with professional female trainers and a safe environment to achieve your fitness goals.</div>
+      </div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-card-inner">
+        <span class="srv-num">03</span>
+        <div class="srv-name">Weight Training</div>
+        <div class="srv-desc">State-of-the-art free weights, machines, and resistance training equipment for every fitness level. Build strength, tone up, transform.</div>
+      </div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-card-inner">
+        <span class="srv-num">04</span>
+        <div class="srv-name">Group Classes</div>
+        <div class="srv-desc">High-energy group sessions designed to challenge, motivate, and connect. Train together, grow together that's the FlexFam way.</div>
+      </div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-card-inner">
+        <span class="srv-num">05</span>
+        <div class="srv-name">Nutrition Guidance</div>
+        <div class="srv-desc">Expert nutritional counseling tailored to your goals cutting, bulking, or clean eating. Fuel your performance the right way.</div>
+      </div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-card-inner">
+        <span class="srv-num">06</span>
+        <div class="srv-name">Cardio Zone</div>
+        <div class="srv-desc">Premium treadmills, cycles, and ellipticals in a dedicated cardiovascular zone. Boost endurance and burn calories efficiently.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section id="timings">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="sec-eyebrow rv">Hours &amp; Locations</p>
+    <h2 class="sec-h rv d1">Gym <span class="ghost">Timings</span></h2>
+  </div>
+  <div class="timings-grid">
+    <div class="rv d2">
+      <div class="timing-box">
+        <div class="timing-row">
+          <span class="timing-day">General Hours</span>
+          <span class="timing-time">8:00 AM – 12:00 AM</span>
+        </div>
+        <div class="timing-row">
+          <span class="timing-day">Ladies Timings</span>
+          <span class="timing-time">10:00 AM – 8:30 PM</span>
+        </div>
+        <div class="timing-row">
+          <span class="timing-day">Morning Session</span>
+          <span class="timing-time">8:30 AM – 2:30 PM</span>
+        </div>
+        <div class="timing-row">
+          <span class="timing-day">Evening Peak</span>
+          <span class="timing-time">5:00 PM – 12:00 AM</span>
+        </div>
+        <div class="timing-row closed">
+          <span class="timing-day">Sunday</span>
+          <span class="timing-time">Closed</span>
+        </div>
+      </div>
+      <div class="peak-note" style="margin-top:16px">
+        <div class="peak-icon">⏱</div>
+        <div class="peak-text">Peak hours around <strong>9:00 PM</strong>. Members typically spend <strong>1–1.5 hours</strong>. Visit earlier for a quieter session.</div>
+      </div>
+    </div>
+    <div class="locs-stack rv d3">
+      <div class="loc-box">
+        <div class="loc-name">Lake City</div>
+        <div class="loc-addr">Main Blvd, Block M4 Lake City<br>Lahore, Pakistan<br><a href="tel:03364404573">0336 4404573</a></div>
+        <div class="loc-badge">● Now Open</div>
+      </div>
+      <div class="loc-box" style="margin-top:1px">
+        <div class="loc-name">Valencia Town</div>
+        <div class="loc-addr">Valencia Town<br>Lahore, Pakistan<br><a href="tel:03364404573">0336 4404573</a></div>
+        <div class="loc-badge">● Now Open</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <p class="sec-eyebrow rv">Our Team</p>
+  <h2 class="sec-h rv d1">Expert <span class="ghost">Trainers</span></h2>
+  <div class="trainer-grid rv d2">
+    <div class="tr-main">
+      <div class="tr-label">Featured Trainer · Valencia Town</div>
+      <div class="tr-name">Imran<br>Kureshi</div>
+      <div class="tr-role">Certified Personal Trainer</div>
+      <ul class="tr-services">
+        <li>Customized Workout Programs</li>
+        <li>Nutrition Guidance &amp; Meal Planning</li>
+        <li>One-on-One Personal Training</li>
+        <li>Strength &amp; Conditioning</li>
+      </ul>
+      <a href="tel:03364404573" class="tr-cta">Book a Session →</a>
+      <div class="tr-bg-num">IK</div>
+    </div>
+    <div class="tr-hiring">
+      <div class="tr-hiring-big">We're<br>Hiring</div>
+      <p class="tr-hiring-sub">Join the FlexFit family. We're looking for passionate fitness professionals to grow with us.</p>
+      <ul class="tr-roles">
+        <li>Receptionist</li>
+        <li>House Keepers</li>
+        <li>Certified Trainers</li>
+      </ul>
+      <a href="tel:03364404573" class="btn-red" style="font-size:.54rem;letter-spacing:.24em">Apply Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="sec-eyebrow rv">Member Reviews</p>
+  <h2 class="sec-h rv d1">Real <span class="ghost">Results</span></h2>
+  <div class="rev-wrap rv d2">
+    <div class="rev-track" id="revTrack">
+      <div class="rev-slide">
+        <div class="rc">
+          <div class="rc-q">"</div>
+          <div class="rc-stars"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+          <p class="rc-text">One of the best gyms in the area. The facility is spacious, clean, and has a relaxed, chilled-out vibe that makes every workout enjoyable. Hands down my favourite in Lahore.</p>
+          <div class="rc-name">Charles Walton</div>
+          <div class="rc-meta">Local Guide · 10 months ago</div>
+        </div>
+        <div class="rc">
+          <div class="rc-q">"</div>
+          <div class="rc-stars"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+          <p class="rc-text">If you're looking for a gym that truly lives up to its name, Flex Fit is it! Clean, modern, and motivating atmosphere that makes you want to push your limits every time.</p>
+          <div class="rc-name">Zulqernain Zaffar</div>
+          <div class="rc-meta">Member · 9 months ago</div>
+        </div>
+        <div class="rc">
+          <div class="rc-q">"</div>
+          <div class="rc-stars"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+          <p class="rc-text">Not just a place to work out — a safe, comfortable space to achieve your goals. Professional female trainers and a variety of workouts make every session feel empowering.</p>
+          <div class="rc-name">Nazish Areeb</div>
+          <div class="rc-meta">Member · 1 year ago</div>
+        </div>
+      </div>
+      <div class="rev-slide">
+        <div class="rc">
+          <div class="rc-q">"</div>
+          <div class="rc-stars"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+          <p class="rc-text">Excellent facilities and a great community. The trainers are professional and always willing to help. The energy in this place is unmatched — it just makes you want to train harder.</p>
+          <div class="rc-name">Ahmed K.</div>
+          <div class="rc-meta">Member · 8 months ago</div>
+        </div>
+        <div class="rc">
+          <div class="rc-q">"</div>
+          <div class="rc-stars"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+          <p class="rc-text">The ladies section is incredibly well-maintained and private. I finally feel comfortable training. The female trainers genuinely understand what women need to succeed.</p>
+          <div class="rc-name">Sara M.</div>
+          <div class="rc-meta">Member · 6 months ago</div>
+        </div>
+        <div class="rc">
+          <div class="rc-q">"</div>
+          <div class="rc-stars"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+          <p class="rc-text">Been a member for a year. My fitness levels have improved dramatically. State of the art equipment, great atmosphere, a team that genuinely cares. Highly recommended.</p>
+          <div class="rc-name">Bilal R.</div>
+          <div class="rc-meta">Member · 1 year ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rev-footer">
+    <div class="rev-rating">
+      <div class="rev-rating-num">4.7</div>
+      <div class="rev-rating-stars">
+        <div class="rev-rating-row"><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div><div class="rc-star"></div></div>
+        <div class="rev-rating-sub">92 Google reviews</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div class="rev-dots" id="revDots">
+        <div class="rdot on" data-i="0"></div>
+        <div class="rdot" data-i="1"></div>
+      </div>
+      <div class="rev-arrows">
+        <button class="rev-btn" id="revPrev">←</button>
+        <button class="rev-btn" id="revNext">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <p class="sec-eyebrow rv">Pricing</p>
+  <h2 class="sec-h rv d1">Membership <span class="ghost">Plans</span></h2>
+  <div class="plans-grid rv d2">
+    <div class="plan">
+      <div class="plan-badge">Starter</div>
+      <div class="plan-name">Monthly</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price">Monthly</div>
+        <div class="plan-note">Contact us for current pricing</div>
+      </div>
+      <ul class="plan-feats">
+        <li class="yes">Full Gym Access</li>
+        <li class="yes">Locker Room</li>
+        <li class="yes">Basic Equipment</li>
+        <li>Personal Trainer (addon)</li>
+        <li>Nutrition Plan (addon)</li>
+      </ul>
+      <a href="tel:03364404573" class="plan-btn ghost">Enquire →</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Quarterly</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price accent">3 Months</div>
+        <div class="plan-note">Best value · Ask about pricing</div>
+      </div>
+      <ul class="plan-feats">
+        <li class="yes">Full Gym Access</li>
+        <li class="yes">Locker Room</li>
+        <li class="yes">All Equipment</li>
+        <li class="yes">1 Trainer Session / month</li>
+        <li>Nutrition Plan (addon)</li>
+      </ul>
+      <a href="tel:03364404573" class="plan-btn solid">Join Now →</a>
+    </div>
+    <div class="plan">
+      <div class="plan-badge">Best Commitment</div>
+      <div class="plan-name">Annual</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price">1 Year</div>
+        <div class="plan-note">Maximum savings · Ask about pricing</div>
+      </div>
+      <ul class="plan-feats">
+        <li class="yes">Full Gym Access</li>
+        <li class="yes">Locker Room</li>
+        <li class="yes">All Equipment</li>
+        <li class="yes">Trainer Included</li>
+        <li class="yes">Nutrition Included</li>
+      </ul>
+      <a href="tel:03364404573" class="plan-btn ghost">Enquire →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <div class="cta-eyebrow rv">Ready to Transform?</div>
+  <h2 class="cta-h rv d1">Start Your<br>Journey Today</h2>
+  <div class="cta-btns rv d2">
+    <a href="tel:03364404573" class="btn-dark">Call 0336 4404573</a>
+    <a href="#location" class="btn-clear">Get Directions</a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div>
+    <p class="sec-eyebrow rv">Visit Us</p>
+    <h2 class="sec-h rv d1" style="margin-bottom:48px">Find <span class="ghost">FlexFit</span></h2>
+    <div class="loc-meta rv d2">
+      <div class="loc-block">
+        <div class="loc-block-label">Lake City Branch</div>
+        <div class="loc-block-val">Main Blvd, Block M4 Lake City<br>Lahore, Pakistan<br><a href="https://maps.google.com/?q=FlexFit+Gym+Lake+City+Lahore">Open in Maps →</a></div>
+      </div>
+      <div class="loc-block">
+        <div class="loc-block-label">Valencia Town Branch</div>
+        <div class="loc-block-val">Valencia Town, Lahore<br>Pakistan</div>
+      </div>
+      <div class="loc-block">
+        <div class="loc-block-label">Phone</div>
+        <div class="loc-block-val"><a href="tel:03364404573" style="font-size:1.1rem;font-weight:500;color:var(--white)">0336 4404573</a></div>
+      </div>
+      <div class="loc-block">
+        <div class="loc-block-label">Hours</div>
+        <div class="loc-block-val">Mon – Sat: 8:00 AM – 12:00 AM<br>Sunday: <span style="color:var(--red)">Closed</span><br><strong>Ladies: 10:00 AM – 8:30 PM</strong></div>
+      </div>
+      <div class="loc-block">
+        <div class="loc-block-label">Social</div>
+        <div class="loc-block-val"><a href="https://www.instagram.com/flexfitgym.lhr">@flexfitgym.lhr</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="loc-form rv d2">
+    <p class="sec-eyebrow" style="margin-bottom:28px">Send a Message</p>
+    <div class="fg-row">
+      <div class="fg">
+        <label>Full Name</label>
+        <input type="text" id="cf-name" placeholder="Your name">
+      </div>
+      <div class="fg">
+        <label>Phone</label>
+        <input type="tel" id="cf-phone" placeholder="03XX XXXXXXX">
+      </div>
+    </div>
+    <div class="fg">
+      <label>Interested In</label>
+      <select id="cf-interest">
+        <option>Membership Enquiry</option>
+        <option>Personal Training</option>
+        <option>Ladies Section</option>
+        <option>Group Classes</option>
+        <option>Hiring / Careers</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Message</label>
+      <textarea id="cf-msg" placeholder="Tell us how we can help..."></textarea>
+    </div>
+    <button class="btn-red" style="width:100%;justify-content:center;margin-top:8px;border:none;cursor:pointer" onclick="sendContactForm()">Send Message →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-main">
+    <div>
+      <a href="#" class="f-brand-logo">
+        <div class="f-brand-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L58 24V44L32 60L6 44V24L32 4Z" stroke="white" stroke-width="1.4" fill="none"/>
+            <path d="M22 32L27 27L32 32L37 27L42 32" stroke="#e8181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27 32L32 37L37 32" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="f-brand-name">FlexFit</span>
+      </a>
+      <div class="f-tagline">Elevate Your Fitness Game</div>
+      <p class="f-desc">One of the best and biggest gyms in Lake City, Lahore. State of the art facilities and a great community — come join us today.</p>
+      <div class="f-social">
+        <a href="https://www.instagram.com/flexfitgym.lhr" class="fsoc" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="tel:03364404573" class="fsoc" title="Call">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.48 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.38 1.29h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.69-1.69a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </a>
+        <a href="https://maps.google.com/?q=FlexFit+Gym+Lake+City+Lahore" class="fsoc" title="Maps">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#timings">Timings</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Programs</h5>
+      <ul>
+        <li><a href="#services">Personal Training</a></li>
+        <li><a href="#services">Ladies Section</a></li>
+        <li><a href="#services">Weight Training</a></li>
+        <li><a href="#services">Group Classes</a></li>
+        <li><a href="#services">Cardio Zone</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:03364404573">0336 4404573</a></li>
+        <li><a href="#location">Lake City</a></li>
+        <li><a href="#location">Valencia Town</a></li>
+        <li><a href="https://www.instagram.com/flexfitgym.lhr">@flexfitgym.lhr</a></li>
+        <li><a href="#membership">Membership</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2025 FlexFit Gym (FFG) · All rights reserved</p>
+    <span>Lake City<span class="f-dot"></span>Valencia Town<span class="f-dot"></span>Lahore, Pakistan</span>
+  </div>
+</footer>
+
+<!-- AI CHATBOT -->
+<button id="chat-fab" aria-label="Chat with FlexFit AI">
+  <svg class="fab-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  <svg class="fab-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+
+<div id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-av">
+      <svg width="16" height="16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L58 24V44L32 60L6 44V24L32 4Z" stroke="white" stroke-width="1.8" fill="none"/>
+        <path d="M22 32L27 27L32 32L37 27L42 32" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="chat-info">
+      <div class="chat-title">FlexFit AI</div>
+      <div class="chat-status">Online — Ask us anything</div>
+    </div>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="chat-q" onclick="quickMsg('What are the gym timings?')">Timings</button>
+    <button class="chat-q" onclick="quickMsg('Tell me about membership plans')">Membership</button>
+    <button class="chat-q" onclick="quickMsg('Is there a ladies section?')">Ladies Section</button>
+    <button class="chat-q" onclick="quickMsg('How do I join FlexFit?')">How to Join</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">
+      <div class="chat-bubble">👋 Hi! I'm the FlexFit AI. Ask me about memberships, timings, trainers, or anything else about the gym!</div>
+      <div class="chat-msg-time">FlexFit AI</div>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <textarea id="chat-input" placeholder="Ask about membership, timings..." rows="1"></textarea>
+    <button id="chat-send" onclick="sendChat()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ===== CURSOR ===== */
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.srv-card,.plan,.rc,.ab-tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{curR.style.width='56px';curR.style.height='56px';curR.style.borderColor='rgba(232,24,27,.55)'});
+  el.addEventListener('mouseleave',()=>{curR.style.width='36px';curR.style.height='36px';curR.style.borderColor='rgba(232,24,27,.4)'});
+});
+
+/* ===== LOADER ===== */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),1900));
+
+/* ===== NAV ===== */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>50));
+
+/* ===== HAMBURGER ===== */
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mob');
+hbg.addEventListener('click',()=>{hbg.classList.toggle('op');mob.classList.toggle('op')});
+document.querySelectorAll('.ml').forEach(a=>a.addEventListener('click',()=>{hbg.classList.remove('op');mob.classList.remove('op')}));
+
+/* ===== SCROLL REVEAL ===== */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vs')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ===== ANIMATED COUNTERS ===== */
+function animateCounter(el,target,duration=1800,suffix=''){
+  let start=null,isFloat=(target%1!==0);
+  const step=ts=>{
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/duration,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=isFloat?(target*ease).toFixed(1):Math.floor(target*ease);
+    el.textContent=suffix?val+suffix:(+val).toLocaleString();
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=suffix?target+suffix:target.toLocaleString();
+  };
+  requestAnimationFrame(step);
+}
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&!e.target.dataset.counted){
+      e.target.dataset.counted='1';
+      const t=+e.target.dataset.target;
+      animateCounter(e.target,t);
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('[data-target]').forEach(el=>counterObs.observe(el));
+
+/* ===== REVIEWS CAROUSEL ===== */
+let slide=0,total=2;
+const track=document.getElementById('revTrack');
+const dots=document.querySelectorAll('#revDots .rdot');
+function goSlide(n){
+  slide=(n+total)%total;
+  track.style.transform=`translateX(-${slide*100}%)`;
+  dots.forEach((d,i)=>d.classList.toggle('on',i===slide));
+}
+document.getElementById('revNext').onclick=()=>goSlide(slide+1);
+document.getElementById('revPrev').onclick=()=>goSlide(slide-1);
+dots.forEach(d=>d.addEventListener('click',()=>goSlide(+d.dataset.i)));
+setInterval(()=>goSlide(slide+1),7000);
+
+/* ===== CONTACT FORM ===== */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)}
+function sendContactForm(){
+  const n=document.getElementById('cf-name'),p=document.getElementById('cf-phone'),m=document.getElementById('cf-msg');
+  if(!n.value.trim()||!p.value.trim()||!m.value.trim()){toast('Please fill in all fields.');return}
+  toast('✓ Message sent! We\'ll be in touch soon.');
+  n.value='';p.value='';m.value='';
+}
+
+/* ===== AI CHATBOT ===== */
+const fab=document.getElementById('chat-fab');
+const panel=document.getElementById('chat-panel');
+const msgs=document.getElementById('chatMessages');
+const input=document.getElementById('chat-input');
+const sendBtn=document.getElementById('chat-send');
+let chatHistory=[];
+let isTyping=false;
+
+fab.addEventListener('click',()=>{fab.classList.toggle('open');panel.classList.toggle('open')});
+
+function quickMsg(txt){input.value=txt;sendChat();}
+
+function addMsg(text,role){
+  const d=document.createElement('div');
+  d.className='chat-msg '+(role==='user'?'user':'bot');
+  const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML=`<div class="chat-bubble">${text.replace(/\n/g,'<br>')}</div><div class="chat-msg-time">${role==='user'?'You':('FlexFit AI · '+time)}</div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showTyping(){
+  const d=document.createElement('div');
+  d.id='typingIndicator';d.className='chat-typing';
+  d.innerHTML='<span></span><span></span><span></span>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function hideTyping(){const t=document.getElementById('typingIndicator');if(t)t.remove();}
+
+async function sendChat(){
+  const text=input.value.trim();
+  if(!text||isTyping)return;
+  input.value='';
+  isTyping=true;sendBtn.disabled=true;
+
+  // Hide quick prompts after first message
+  const qk=document.getElementById('chatQuick');if(qk)qk.style.display='none';
+
+  addMsg(text,'user');
+  chatHistory.push({role:'user',content:text});
+  showTyping();
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are the helpful AI assistant for FlexFit Gym (FFG) in Lahore, Pakistan. You are friendly, energetic, and knowledgeable about the gym.
+
+Key facts about FlexFit Gym:
+- Locations: Lake City (Main Blvd, Block M4) and Valencia Town, Lahore
+- Phone: 0336 4404573
+- Instagram: @flexfitgym.lhr
+- Rating: 4.7 stars on Google (92 reviews)
+- Hours: Monday–Saturday 8:00 AM – 12:00 AM (midnight). CLOSED on Sundays.
+- Ladies timings: 10:00 AM – 8:30 PM (dedicated private section with female trainers)
+- Services: Personal Training, Ladies Section, Weight Training, Group Classes, Nutrition Guidance, Cardio Zone
+- Featured trainer: Imran Kureshi (Certified Personal Trainer, Valencia Town) — services include customized workouts, nutrition guidance, one-on-one training
+- Membership plans: Monthly, Quarterly (most popular), Annual — all include full gym access, locker room. Annual includes trainer + nutrition. For exact pricing, direct them to call 0336 4404573.
+- Hiring: Receptionist, House Keepers, Certified Trainers — apply by calling
+- Peak hours: around 9 PM. People typically spend 1–1.5 hours.
+- The gym is known for being spacious, clean, modern, with a great community vibe.
+
+Keep responses concise, warm, and helpful. Use line breaks for readability. For pricing, always say to call or visit for current rates. Don't make up information not listed here.`,
+        messages:chatHistory
+      })
+    });
+    const data=await res.json();
+    hideTyping();
+    const reply=data.content?.[0]?.text||'Sorry, I couldn\'t get a response. Please call us at 0336 4404573!';
+    addMsg(reply,'bot');
+    chatHistory.push({role:'assistant',content:reply});
+  }catch(err){
+    hideTyping();
+    addMsg('Sorry, I\'m having trouble right now. Please call us directly at <strong>0336 4404573</strong>!','bot');
+    chatHistory.push({role:'assistant',content:'Sorry, I\'m having trouble right now. Please call us directly at 0336 4404573!'});
+  }
+
+  isTyping=false;sendBtn.disabled=false;
+}
+
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+input.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'});
+</script>
+</body>
+</html>
